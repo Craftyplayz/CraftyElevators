@@ -22,6 +22,8 @@ public class ElevatorDataManager {
 
     // In-memory set of "world:x:y:z" keys for fast lookup
     private final Set<String> elevatorBlocks = Collections.newSetFromMap(new HashMap<>());
+    // Elevators whose floating text was hidden with shift + right-click
+    private final Set<String> hiddenText = Collections.newSetFromMap(new HashMap<>());
 
     public ElevatorDataManager(ElevatorPlugin plugin) {
         this.plugin = plugin;
@@ -52,14 +54,25 @@ public class ElevatorDataManager {
     }
 
     public void removeElevator(Block block) {
-        String key = toKey(block);
-        elevatorBlocks.remove(key);
-        save();
+        removeElevator(toKey(block));
     }
 
     public void removeElevator(String key) {
         elevatorBlocks.remove(key);
+        hiddenText.remove(key);
         save();
+    }
+
+    public boolean isTextHidden(String key) {
+        return hiddenText.contains(key);
+    }
+
+    /** Flips the floating text on/off for one elevator. Returns true if it is now hidden. */
+    public boolean toggleTextHidden(Block block) {
+        String key = toKey(block);
+        boolean hidden = hiddenText.add(key) || !hiddenText.remove(key);
+        save();
+        return hidden;
     }
 
     public String toKey(Block block) {
@@ -85,12 +98,15 @@ public class ElevatorDataManager {
 
         java.util.List<String> keys = dataConfig.getStringList("elevators");
         elevatorBlocks.addAll(keys);
+        hiddenText.clear();
+        hiddenText.addAll(dataConfig.getStringList("hidden-text"));
 
         plugin.getLogger().info("Loaded " + elevatorBlocks.size() + " elevator block(s) from disk.");
     }
 
     private void save() {
         dataConfig.set("elevators", new java.util.ArrayList<>(elevatorBlocks));
+        dataConfig.set("hidden-text", new java.util.ArrayList<>(hiddenText));
         try {
             dataConfig.save(dataFile);
         } catch (IOException e) {

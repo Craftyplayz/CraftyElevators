@@ -1,4 +1,4 @@
-name: V-Elevator
+name: CraftyElevators
 version: ${project.version}
 main: com.elevatorplugin.ElevatorPlugin
 api-version: '1.21'

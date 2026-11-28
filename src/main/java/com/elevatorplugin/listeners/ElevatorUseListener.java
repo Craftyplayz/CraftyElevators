@@ -115,6 +115,23 @@ public class ElevatorUseListener implements Listener {
     }
 
     // -------------------------------------------------------
+    // SHIFT + RIGHT-CLICK → toggle this elevator's floating text
+    // -------------------------------------------------------
+    @EventHandler(priority = EventPriority.HIGH)
+    public void onInteract(org.bukkit.event.player.PlayerInteractEvent event) {
+        if (event.getAction() != org.bukkit.event.block.Action.RIGHT_CLICK_BLOCK) return;
+        if (event.getHand() != org.bukkit.inventory.EquipmentSlot.HAND) return; // fires once per hand
+        Player player = event.getPlayer();
+        Block block = event.getClickedBlock();
+        if (!player.isSneaking() || block == null || !isRegisteredElevator(block)) return;
+        if (!player.hasPermission("elevator.use")) return;
+
+        event.setCancelled(true); // don't place the held block
+        boolean hidden = plugin.getDataManager().toggleTextHidden(block);
+        sendActionbar(player, hidden ? "§7Elevator text hidden" : "§7Elevator text shown");
+    }
+
+    // -------------------------------------------------------
     // Register elevator block on place
     // -------------------------------------------------------
     @EventHandler(priority = EventPriority.HIGH)

@@ -38,6 +38,7 @@ public class HologramManager {
     private void tick() {
         Map<String, Set<Player>> viewers = new HashMap<>();
         for (String key : plugin.getDataManager().getElevators()) {
+            if (plugin.getDataManager().isTextHidden(key)) continue;
             Location loc = toTextLocation(key);
             if (loc == null) continue;
             Location blockCentre = loc.clone().subtract(0, 2.1, 0);
