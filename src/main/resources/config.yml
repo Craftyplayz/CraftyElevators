@@ -8,7 +8,7 @@
 # Elevator Item Settings
 # ---------------------
 elevator-item:
-  # Material for the elevator block item
+  # Material given by /elevator give (crafted elevators use the centre block's material)
   # Must be a valid Bukkit Material name
   material: WHITE_WOOL
 
@@ -32,19 +32,9 @@ crafting:
   # The result count when crafting
   result-amount: 1
 
-  # Recipe shape (3x3 grid)
-  # W = Wool ingredient | E = Ender Pearl ingredient
-  # Use letters defined in 'ingredients' below
-  shape:
-    - "WWW"
-    - "WEW"
-    - "WWW"
-
-  # Ingredient materials
-  # Key must match letters used in shape above
-  ingredients:
-    W: WHITE_WOOL
-    E: ENDER_PEARL
+  # Recipe (fixed): any solid block in the centre, surrounded by 8 ender pearls.
+  # The elevator keeps the centre block's material.
+  # Excluded: falling blocks (sand, gravel...) and blocks that store data (chests, signs, spawners...).
 
 # ---------------------
 # Elevator Behavior

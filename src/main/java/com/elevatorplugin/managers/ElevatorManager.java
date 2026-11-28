@@ -3,7 +3,9 @@ package com.elevatorplugin.managers;
 import com.elevatorplugin.ElevatorPlugin;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
+import org.bukkit.block.TileState;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.RecipeChoice;
 import org.bukkit.inventory.ShapedRecipe;
 import org.bukkit.inventory.meta.ItemMeta;
 
@@ -34,20 +36,11 @@ public class ElevatorManager {
             return;
         }
 
-        ItemStack elevatorItem = createElevatorItem(cfg.getCraftResultAmount());
-
-        ShapedRecipe recipe = new ShapedRecipe(recipeKey, elevatorItem);
-
-        List<String> shape = cfg.getCraftShape();
-        if (shape.size() >= 3) {
-            recipe.shape(shape.get(0), shape.get(1), shape.get(2));
-        } else {
-            // Fallback shape
-            recipe.shape("WWW", "WEW", "WWW");
-        }
-
-        recipe.setIngredient('W', cfg.getIngredientW());
-        recipe.setIngredient('E', cfg.getIngredientE());
+        // Result is a placeholder; ElevatorCraftListener swaps in the centre block's material.
+        ShapedRecipe recipe = new ShapedRecipe(recipeKey, createElevatorItem(cfg.getCraftResultAmount()));
+        recipe.shape("EEE", "EBE", "EEE");
+        recipe.setIngredient('E', Material.ENDER_PEARL);
+        recipe.setIngredient('B', new RecipeChoice.MaterialChoice(getElevatorMaterials()));
 
         plugin.getServer().addRecipe(recipe);
 
@@ -56,10 +49,25 @@ public class ElevatorManager {
         }
     }
 
+    /** Solid placeable blocks that can be elevators. Skips falling blocks and blocks holding data (chests, signs, spawners...). */
+    public static List<Material> getElevatorMaterials() {
+        List<Material> list = new ArrayList<>();
+        for (Material m : Material.values()) {
+            if (m.isLegacy() || !m.isBlock() || !m.isItem() || !m.isSolid() || m.hasGravity()) continue;
+            if (m.createBlockData().createBlockState() instanceof TileState) continue;
+            list.add(m);
+        }
+        return list;
+    }
+
     public ItemStack createElevatorItem(int amount) {
+        return createElevatorItem(plugin.getConfigManager().getElevatorMaterial(), amount);
+    }
+
+    public ItemStack createElevatorItem(Material material, int amount) {
         ConfigManager cfg = plugin.getConfigManager();
 
-        ItemStack item = new ItemStack(cfg.getElevatorMaterial(), amount);
+        ItemStack item = new ItemStack(material, amount);
         ItemMeta meta = item.getItemMeta();
 
         if (meta != null) {
@@ -79,12 +87,8 @@ public class ElevatorManager {
         return item;
     }
 
-    public boolean isElevatorBlock(Material material) {
-        return material == plugin.getConfigManager().getElevatorMaterial();
-    }
-
     public boolean isElevatorItem(ItemStack item) {
-        if (item == null || item.getType() != plugin.getConfigManager().getElevatorMaterial()) return false;
+        if (item == null) return false;
         ItemMeta meta = item.getItemMeta();
         if (meta == null) return false;
         return meta.hasCustomModelData() && meta.getCustomModelData() == 777999;

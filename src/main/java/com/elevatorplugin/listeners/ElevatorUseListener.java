@@ -123,7 +123,12 @@ public class ElevatorUseListener implements Listener {
         Player player = event.getPlayer();
         ConfigManager cfg = plugin.getConfigManager();
 
-        if (!plugin.getElevatorManager().isElevatorItem(event.getItemInHand())) return;
+        if (!plugin.getElevatorManager().isElevatorItem(event.getItemInHand())) {
+            // Normal block placed where an elevator used to be (e.g. after an explosion): forget the stale entry
+            if (plugin.getDataManager().isElevator(event.getBlockPlaced()))
+                plugin.getDataManager().removeElevator(event.getBlockPlaced());
+            return;
+        }
 
         if (cfg.getBlockedWorlds().contains(player.getWorld().getName())) {
             event.setCancelled(true);
@@ -164,7 +169,7 @@ public class ElevatorUseListener implements Listener {
         if (event.getPlayer().getGameMode() == org.bukkit.GameMode.CREATIVE) return;
 
         // Drop the properly tagged elevator item
-        ItemStack elevatorItem = plugin.getElevatorManager().createElevatorItem(1);
+        ItemStack elevatorItem = plugin.getElevatorManager().createElevatorItem(block.getType(), 1);
         block.getWorld().dropItemNaturally(block.getLocation().add(0.5, 0.5, 0.5), elevatorItem);
 
         if (plugin.getConfigManager().isDebug())
@@ -205,8 +210,7 @@ public class ElevatorUseListener implements Listener {
      * FIX 1: This prevents any random wool block from acting as an elevator.
      */
     private boolean isRegisteredElevator(Block block) {
-        if (block.getType() != plugin.getConfigManager().getElevatorMaterial()) return false;
-        return plugin.getDataManager().isElevator(block);
+        return block.getType().isSolid() && plugin.getDataManager().isElevator(block);
     }
 
     /**
@@ -216,17 +220,15 @@ public class ElevatorUseListener implements Listener {
     private Block findNextElevator(Block from, boolean up, int maxDistance) {
         World world = from.getWorld();
         int x = from.getX(), z = from.getZ(), startY = from.getY();
-        Material mat = plugin.getConfigManager().getElevatorMaterial();
-
         if (up) {
             for (int y = startY + 1; y <= startY + maxDistance && y < world.getMaxHeight(); y++) {
                 Block b = world.getBlockAt(x, y, z);
-                if (b.getType() == mat && plugin.getDataManager().isElevator(b)) return b;
+                if (isRegisteredElevator(b)) return b;
             }
         } else {
             for (int y = startY - 1; y >= startY - maxDistance && y > world.getMinHeight(); y--) {
                 Block b = world.getBlockAt(x, y, z);
-                if (b.getType() == mat && plugin.getDataManager().isElevator(b)) return b;
+                if (isRegisteredElevator(b)) return b;
             }
         }
         return null;

@@ -41,6 +41,10 @@ public class ElevatorDataManager {
         return elevatorBlocks.contains(key);
     }
 
+    public Set<String> getElevators() {
+        return Collections.unmodifiableSet(elevatorBlocks);
+    }
+
     public void addElevator(Block block) {
         String key = toKey(block);
         elevatorBlocks.add(key);

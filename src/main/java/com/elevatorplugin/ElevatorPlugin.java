@@ -6,6 +6,7 @@ import com.elevatorplugin.listeners.ElevatorUseListener;
 import com.elevatorplugin.managers.ConfigManager;
 import com.elevatorplugin.managers.ElevatorDataManager;
 import com.elevatorplugin.managers.ElevatorManager;
+import com.elevatorplugin.managers.HologramManager;
 import org.bukkit.plugin.java.JavaPlugin;
 
 public class ElevatorPlugin extends JavaPlugin {
@@ -14,6 +15,7 @@ public class ElevatorPlugin extends JavaPlugin {
     private ConfigManager configManager;
     private ElevatorManager elevatorManager;
     private ElevatorDataManager dataManager;
+    private HologramManager hologramManager;
 
     @Override
     public void onEnable() {
@@ -33,6 +35,7 @@ public class ElevatorPlugin extends JavaPlugin {
         getCommand("elevator").setTabCompleter(elevatorCommand);
 
         elevatorManager.registerRecipe();
+        hologramManager = new HologramManager(this);
 
         getLogger().info("====================================");
         getLogger().info("  Simple Elevators Plugin Enabled!");
@@ -42,6 +45,7 @@ public class ElevatorPlugin extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        if (hologramManager != null) hologramManager.removeAll();
         getLogger().info("Simple Elevators Plugin Disabled.");
     }
 

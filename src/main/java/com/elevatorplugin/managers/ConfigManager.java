@@ -20,9 +20,6 @@ public class ConfigManager {
     // Crafting
     private boolean craftingEnabled;
     private int craftResultAmount;
-    private List<String> craftShape;
-    private Material ingredientW;
-    private Material ingredientE;
 
     // Behavior
     private int maxFloorDistance;
@@ -81,9 +78,6 @@ public class ConfigManager {
         // Crafting
         craftingEnabled = config.getBoolean("crafting.enabled", true);
         craftResultAmount = config.getInt("crafting.result-amount", 1);
-        craftShape = config.getStringList("crafting.shape");
-        ingredientW = parseMaterial(config.getString("crafting.ingredients.W", "WHITE_WOOL"), Material.WHITE_WOOL);
-        ingredientE = parseMaterial(config.getString("crafting.ingredients.E", "ENDER_PEARL"), Material.ENDER_PEARL);
 
         // Behavior
         maxFloorDistance = config.getInt("elevator.max-floor-distance", 50);
@@ -159,9 +153,6 @@ public class ConfigManager {
 
     public boolean isCraftingEnabled() { return craftingEnabled; }
     public int getCraftResultAmount() { return craftResultAmount; }
-    public List<String> getCraftShape() { return craftShape; }
-    public Material getIngredientW() { return ingredientW; }
-    public Material getIngredientE() { return ingredientE; }
 
     public int getMaxFloorDistance() { return maxFloorDistance; }
     public String getTeleportSound() { return teleportSound; }
