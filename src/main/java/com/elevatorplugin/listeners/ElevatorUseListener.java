@@ -6,7 +6,6 @@ import com.elevatorplugin.managers.ElevatorDataManager;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.title.Title;
 import org.bukkit.Location;
-import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.World;
 import org.bukkit.block.Block;
@@ -47,6 +46,7 @@ public class ElevatorUseListener implements Listener {
     // the player transitions from grounded to moving upward.
     // -------------------------------------------------------
     @EventHandler(priority = EventPriority.HIGH)
+    @SuppressWarnings("deprecation") // client-reported on-ground is fine for spotting a jump
     public void onPlayerMove(PlayerMoveEvent event) {
         Player player = event.getPlayer();
         UUID uuid = player.getUniqueId();
@@ -258,7 +258,7 @@ public class ElevatorUseListener implements Listener {
         for (int offset = 1; offset <= 2; offset++) {
             int blockY = (int) Math.floor(loc.getY()) - offset;
             Block block = world.getBlockAt(x, blockY, z);
-            if (block.getType() != Material.AIR && !block.getType().isTransparent()) return block;
+            if (block.getType().isSolid()) return block;
         }
         return null;
     }

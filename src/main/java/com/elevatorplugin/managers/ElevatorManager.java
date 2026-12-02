@@ -1,6 +1,9 @@
 package com.elevatorplugin.managers;
 
 import com.elevatorplugin.ElevatorPlugin;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.TextDecoration;
+import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.block.TileState;
@@ -64,6 +67,10 @@ public class ElevatorManager {
         return createElevatorItem(plugin.getConfigManager().getElevatorMaterial(), amount);
     }
 
+    private static Component legacy(String text) {
+        return LegacyComponentSerializer.legacySection().deserialize(text).decoration(TextDecoration.ITALIC, false);
+    }
+
     public ItemStack createElevatorItem(Material material, int amount) {
         ConfigManager cfg = plugin.getConfigManager();
 
@@ -71,13 +78,13 @@ public class ElevatorManager {
         ItemMeta meta = item.getItemMeta();
 
         if (meta != null) {
-            meta.setDisplayName(cfg.getElevatorDisplayName());
+            meta.displayName(legacy(cfg.getElevatorDisplayName()));
 
-            List<String> lore = new ArrayList<>();
+            List<Component> lore = new ArrayList<>();
             for (String line : cfg.getElevatorLore()) {
-                lore.add(cfg.color(line));
+                lore.add(legacy(cfg.color(line)));
             }
-            meta.setLore(lore);
+            meta.lore(lore);
 
             // Custom model data tag to identify elevator items
             meta.setCustomModelData(777999);

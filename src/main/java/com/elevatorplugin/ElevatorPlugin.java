@@ -59,7 +59,7 @@ public class ElevatorPlugin extends JavaPlugin {
 
         getLogger().info("====================================");
         getLogger().info("  Simple Elevators Plugin Enabled!");
-        getLogger().info("  Version: " + getDescription().getVersion());
+        getLogger().info("  Version: " + getPluginMeta().getVersion());
         getLogger().info("====================================");
     }
 
