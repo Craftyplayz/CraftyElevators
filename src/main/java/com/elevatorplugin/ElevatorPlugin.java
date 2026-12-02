@@ -7,9 +7,24 @@ import com.elevatorplugin.managers.ConfigManager;
 import com.elevatorplugin.managers.ElevatorDataManager;
 import com.elevatorplugin.managers.ElevatorManager;
 import com.elevatorplugin.managers.HologramManager;
+import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.plugin.java.JavaPlugin;
 
 public class ElevatorPlugin extends JavaPlugin {
+
+    private final CraftyConfig crafty = new CraftyConfig(this, "elevators.yml");
+
+    @Override
+    public FileConfiguration getConfig() { return crafty.get(); }
+
+    @Override
+    public void reloadConfig() { crafty.reload(); }
+
+    @Override
+    public void saveConfig() { crafty.save(); }
+
+    @Override
+    public void saveDefaultConfig() { crafty.saveDefaults(); }
 
     private static ElevatorPlugin instance;
     private ConfigManager configManager;
@@ -21,6 +36,11 @@ public class ElevatorPlugin extends JavaPlugin {
     public void onEnable() {
         instance = this;
 
+        // The plugin used to be called V-Elevator: carry its config and elevators.yml over once.
+        java.io.File old = new java.io.File(getDataFolder().getParentFile(), "V-Elevator");
+        if (old.isDirectory() && !getDataFolder().exists() && !old.renameTo(getDataFolder())) {
+            getLogger().warning("Could not move plugins/V-Elevator; copy its files to " + getDataFolder().getName());
+        }
         saveDefaultConfig();
 
         configManager = new ConfigManager(this);

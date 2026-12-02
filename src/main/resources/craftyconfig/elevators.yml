@@ -1,7 +1,8 @@
 # ============================================
-#         Simple Elevators - Config
-#         Plugin Version: 1.0.0
-#         MC Version: 1.21.1 (Paper)
+# CraftyElevators - Elevators
+# Lives in plugins/CraftyConfig/CraftyElevators/elevators.yml
+# Apply changes with /elevator reload (no restart needed).
+# Texts use legacy & color codes (e.g. &a = green, &l = bold), not MiniMessage.
 # ============================================
 
 # ---------------------
@@ -16,7 +17,7 @@ elevator-item:
   # Supports & color codes
   display-name: "&bElevator"
 
-  # Lore lines shown on the item
+  # Lore lines shown on the item, one text per line (& color codes)
   lore:
     - "&7Place this block to create an elevator."
     - "&7Stand on it, press &eSpace &7to go up."
@@ -29,7 +30,7 @@ crafting:
   # Set to false to disable the crafting recipe
   enabled: true
 
-  # The result count when crafting
+  # The result count when crafting (number of elevator items per craft)
   result-amount: 1
 
   # Recipe (fixed): any solid block in the centre, surrounded by 8 ender pearls.
@@ -43,14 +44,14 @@ elevator:
   # Maximum distance (in blocks) the elevator will scan up/down for another elevator block
   max-floor-distance: 50
 
-  # Teleport sound when moving floors
+  # Teleport sound when moving floors (a Bukkit Sound name)
   # Set to '' (empty) to disable
   teleport-sound: "ENTITY_ENDERMAN_TELEPORT"
 
   # Volume of the teleport sound (0.0 - 1.0)
   sound-volume: 0.5
 
-  # Pitch of the teleport sound
+  # Pitch of the teleport sound (0.5 = low, 1.0 = normal, 2.0 = high)
   sound-pitch: 1.0
 
 # ---------------------
@@ -63,35 +64,35 @@ particles:
   # Particle type (must be a valid Bukkit Particle name)
   type: PORTAL
 
-  # Number of particles to spawn
+  # Number of particles to spawn per teleport
   count: 20
 
-  # Spread/offset of particles
+  # Spread of the particles around the player, in blocks, per axis
   offset-x: 0.3
   offset-y: 0.5
   offset-z: 0.3
 
-  # Speed of particles
+  # Speed (extra motion) of particles
   speed: 0.05
 
 # ---------------------
-# Messages (ActionBar / Title)
+# Messages (ActionBar / Title), & color codes
 # ---------------------
 messages:
-  # Show actionbar message when using elevator
+  # Show actionbar message when using elevator (true/false)
   actionbar-enabled: true
   actionbar-up: "&a▲ Going Up ▲"
   actionbar-down: "&c▼ Going Down ▼"
   actionbar-no-floor: "&eNo floor found in that direction!"
 
-  # Show title message when using elevator
+  # Show title message when using elevator (true/false)
   title-enabled: false
   title-up: "&aFloor Up"
   title-subtitle-up: "&7Moving to the next floor..."
   title-down: "&cFloor Down"
   title-subtitle-down: "&7Moving to the floor below..."
 
-  # General messages
+  # General messages. {amount} and {player} are replaced in give-success.
   prefix: "&8[&bElevator&8] &r"
   reload-success: "&aConfiguration reloaded successfully!"
   give-success: "&aGave &e{amount} &aElevator(s) to &e{player}&a."
@@ -101,6 +102,7 @@ messages:
 # ---------------------
 # Blocked Worlds
 # ---------------------
+# World folder names, one per line.
 # Elevators will NOT work in these worlds
 # Players cannot place or use elevators here
 blocked-worlds:
@@ -110,4 +112,5 @@ blocked-worlds:
 # ---------------------
 # Debug Mode
 # ---------------------
+# true logs extra info to the console
 debug: false

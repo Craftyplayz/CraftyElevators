@@ -29,8 +29,8 @@ E = Ender Pearl
 | `elevator.use` | Everyone | Use elevator blocks |
 | `elevator.craft` | Everyone | Craft elevator blocks |
 
-## Config File (config.yml)
-After first run, edit `plugins/ElevatorPlugin/config.yml`:
+## Config File (elevators.yml)
+After first run, edit `plugins/CraftyConfig/CraftyElevators/elevators.yml` (then `/elevator reload`):
 
 - **elevator-item.material** — Change the block type used as an elevator
 - **elevator-item.display-name** — Change the item name
